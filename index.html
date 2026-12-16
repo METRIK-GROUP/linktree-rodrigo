@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Rodrigo Rosar: Workshop PDP + IA ao vivo em 23 e 24 de janeiro, curso IA de Primeira e lista de espera da Implementação.">
+<meta name="description" content="Rodrigo Rosar: Workshop PDP + IA ao vivo em 16 e 17 de janeiro, curso IA de Primeira e lista de espera da Implementação.">
 <meta name="robots" content="index,follow">
 
 <title>Rodrigo Rosar · Links</title>
@@ -18,18 +18,19 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Rodrigo Rosar">
 <meta property="og:title" content="Rodrigo Rosar · Links">
-<meta property="og:description" content="Workshop PDP + IA ao vivo em 23 e 24 de janeiro, curso IA de Primeira e lista de espera da Implementação.">
+<meta property="og:description" content="Workshop PDP + IA ao vivo em 16 e 17 de janeiro, curso IA de Primeira e lista de espera da Implementação.">
 <meta property="og:url" content="https://links.rodrigorosar.com.br/">
 <meta property="og:image" content="https://links.rodrigorosar.com.br/images/rodrigo.jpg">
 <meta property="og:image:alt" content="Rodrigo Rosar">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rodrigo Rosar · Links">
-<meta name="twitter:description" content="Workshop PDP + IA ao vivo em 23 e 24 de janeiro, curso IA de Primeira e lista de espera da Implementação.">
+<meta name="twitter:description" content="Workshop PDP + IA ao vivo em 16 e 17 de janeiro, curso IA de Primeira e lista de espera da Implementação.">
 <meta name="twitter:image" content="https://links.rodrigorosar.com.br/images/rodrigo.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="images/rodrigo.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="images/sphere.webp" type="image/webp">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -313,13 +314,24 @@ body::before {
 .priority-banner {
   position: relative;
   width: 100%;
-  height: 150px;
+  height: 180px;
   overflow: hidden;
   background: var(--c-dark-bg);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 14px 16px 0;
+}
+
+.priority-banner-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: .85;
+  pointer-events: none;
 }
 
 .priority-banner::before {
@@ -404,10 +416,22 @@ body::before {
   padding-bottom: 14px;
 }
 
+.banner-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 18px;
+  border-radius: var(--r-pill);
+  background: rgba(10,10,11,.38);
+  border: 1px solid rgba(245,244,240,.22);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+
 .banner-logo img {
-  height: 48px;
+  display: block;
+  height: 18px;
   width: auto;
-  filter: drop-shadow(0 4px 20px rgba(0,0,0,.45));
 }
 
 .priority-content {
@@ -716,13 +740,19 @@ body::before {
     transition-duration: .01ms !important;
   }
   .badge-live::before { animation: none; }
+  .priority-banner-video { display: none; }
+}
+
+@media (prefers-reduced-data: reduce) {
+  .priority-banner-video { display: none; }
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 420px) {
   body { padding: 1.25rem 1rem 3rem; }
-  .priority-banner { height: 130px; }
-  .banner-logo img { height: 40px; }
+  .priority-banner { height: 165px; }
+  .banner-logo img { height: 15px; }
+  .banner-pill { padding: 10px 15px; }
   .priority-title { font-size: 1rem; }
   .priority-subtitle { font-size: .78rem; }
   .avatar { width: 72px; height: 72px; }
@@ -755,17 +785,26 @@ body::before {
        class="link-card priority"
        target="_blank"
        rel="noopener"
-       aria-label="Workshop PDP + IA, 9ª edição, 23 e 24 de janeiro — garantir vaga">
+       aria-label="Workshop PDP + IA, 9ª edição, 16 e 17 de janeiro — garantir vaga">
       <div class="priority-banner" aria-hidden="true">
+        <video class="priority-banner-video"
+               autoplay muted loop playsinline
+               webkit-playsinline="true"
+               preload="metadata"
+               poster="images/sphere.webp"
+               disablepictureinpicture
+               disableremoteplayback>
+          <source src="images/sphere.mp4" type="video/mp4">
+        </video>
         <div class="banner-top">
           <span class="badge-live">Ao vivo · 9ª edição</span>
           <span class="banner-date">
-            <strong>23 · 24 janeiro</strong>
+            <strong>16 · 17 janeiro</strong>
             Zoom · 2 dias
           </span>
         </div>
         <div class="banner-logo">
-          <img src="images/logo-workshop.webp" alt="" width="180" height="40" loading="eager" decoding="async">
+          <span class="banner-pill"><picture><source srcset="images/logo-workshop-branco.webp" type="image/webp"><img src="images/logo-workshop-branco.png" alt="" width="228" height="18" loading="eager" decoding="async"></picture></span>
         </div>
       </div>
       <div class="priority-content">
